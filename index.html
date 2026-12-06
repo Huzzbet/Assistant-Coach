@@ -1249,7 +1249,9 @@
     /* Animated offensive teaching paths */
     .offence-move-layer{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
     .offence-move-arrow{fill:none;stroke:#86efac;stroke-width:1.25;stroke-dasharray:2.4 1.5;vector-effect:non-scaling-stroke;opacity:.95}
-    .offence-pass-arrow{fill:none;stroke:#facc15;stroke-width:1.5;stroke-dasharray:1.5 1.5;vector-effect:non-scaling-stroke}
+    .offence-cut-arrow{fill:none;stroke:#34d399;stroke-width:2.35;stroke-dasharray:none;vector-effect:non-scaling-stroke;opacity:1}
+    .offence-fill-arrow{fill:none;stroke:#60a5fa;stroke-width:1.9;stroke-dasharray:2.2 1.2;vector-effect:non-scaling-stroke;opacity:1}
+    .offence-pass-arrow{fill:none;stroke:#facc15;stroke-width:1.8;stroke-dasharray:1.5 1.5;vector-effect:non-scaling-stroke}
     .offence-player{z-index:4;transition:left .7s cubic-bezier(.2,.75,.25,1),top .7s cubic-bezier(.2,.75,.25,1)}
     .offence-ball{z-index:5;transition:left .65s cubic-bezier(.2,.75,.25,1),top .65s cubic-bezier(.2,.75,.25,1)}
     .offence-legend{line-height:1.8}
@@ -1503,7 +1505,7 @@
 <button class="offence-play-option" data-play="backdoor"><strong>05 · Backdoor Cut</strong><span>Attack the space behind an overplaying defender.</span></button></div>
 <div class="offence-layout"><div class="offence-court-panel"><div class="offence-court-heading"><div><div class="panel-title" id="offencePlayTitle">Five-Out Motion</div><div class="panel-sub" id="offencePlaySubtitle"></div></div><div class="offence-step-count" id="offenceStepCount"></div></div>
 <div class="offence-half-court"><div class="offence-baseline"></div><div class="offence-hoop"></div><div class="offence-backboard"></div><div class="offence-key"></div><div class="offence-free-throw"></div><div class="offence-three-arc"></div><div class="offence-court-label">ATTACKING BASKET</div><svg class="offence-move-layer" id="offenceMoveLayer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div id="offencePlayers"></div><div id="offenceDefenders" aria-label="Opposition defenders"></div><div class="offence-ball" id="offenceBall">●</div></div>
-<div class="offence-legend">🔵 Our players · 1–5　 🔴 Defenders D1–D5　 🟡 Ball　 🟢 Player movement　 🟡 Dashed pass path</div>
+<div class="offence-legend">🔵 Our players · 1–5　 🔴 Defenders D1–D5<br>🟢 Solid green arrow: basket cut　 🔵 Blue arrow: fill / replace　 🟡 Dashed yellow arrow: pass</div>
 <div class="offence-step-controls" style="justify-content:flex-end;margin-top:0"><button class="btn small" id="offenceDefenceToggle" type="button" aria-pressed="true">Hide defence</button></div><div class="offence-step-controls"><button class="btn" id="offencePrevBtn">← Previous</button><button class="btn primary" id="offencePlayBtn">▶ Play sequence</button><button class="btn" id="offenceNextBtn">Next step →</button></div></div>
 <div class="offence-instructions"><div class="offence-step-kicker" id="offenceStepKicker"></div><h3 id="offenceStepTitle"></h3><p id="offenceStepText"></p><div class="offence-coach-cue"><div class="panel-title">COACHING CUE</div><p id="offenceCoachCue"></p></div><div class="offence-read"><div class="panel-title">WHAT SHOULD PLAYERS READ?</div><p id="offenceRead"></p></div><div class="offence-age-note" id="offenceAgeNote"></div></div></div>
 <div class="offence-footer-note">Teaching tip: walk through each step, run it at half speed, then add guided defence before progressing to live play.</div></div></div>
@@ -2062,7 +2064,7 @@ function clearSavedState() {
 fiveOut:{title:'Five-Out Motion',subtitle:'Five-out spacing · pass, basket cut, clear through, then fill',age:'U12 teaching progression: learn the five spots first, then pass and basket cut. If the cutter is not open, clear through to the opposite corner while the corner player lifts to the wing. The next wing fills the top. Walk it through unopposed before adding guided defence.',steps:[
 ['Set the five-out shape','Player 1 starts at the top of the key with the ball. Player 2 is on the right wing, Player 3 is on the left wing, Player 4 is in the right corner and Player 5 is in the left corner. Keep all five players outside the paint and leave the middle open.','“1 at the top. 2 right wing. 3 left wing. 4 right corner. 5 left corner.”','Are both wings wide and level? Are both corners occupied? Is the key clear?',[[50,40],[80,53],[20,53],[92,82],[8,82]],[50,40]],
 ['Pass and basket cut','Player 1 passes to Player 2 on the right wing, then immediately cuts hard down the middle towards the basket. Player 2 catches ready and looks inside for the cutter first. Players 3, 4 and 5 hold their spacing.','“Pass right, then sprint to the hoop. Show your hands. 2 looks inside first.”','Does 1 cut hard to the front of the rim? Does 2 look for the lay-up before holding the ball?',[[50,15],[80,53],[20,53],[92,82],[8,82]],[80,53]],
-['Clear through and vacate the corner','If Player 1 is not open, they continue through the key and clear to the left corner. At the same time, Player 5 lifts out of the left corner to the left wing to make space for the cutter. Player 2 keeps the ball on the right wing; Players 3 and 4 hold their spots.','“No pass? Keep cutting through. 5 lifts out of the corner to make room.”','Does 1 clear the paint? Does 5 lift as 1 arrives so they do not occupy the same spot?',[[8,82],[80,53],[20,53],[92,82],[20,53]],[80,53]],
+['Clear through and vacate the corner','If Player 1 is not open, they continue through the key and clear to the left corner. Player 5 lifts from the left corner to the left wing, while Player 3 starts filling up towards the top. Player 2 keeps the ball on the right wing and Player 4 holds the right corner.','“No pass? 1 clears to the corner, 5 lifts to the wing and 3 fills the top.”','Does 1 clear the paint? Does 5 lift and 3 fill behind the movement, keeping five separate spots?',[[8,82],[80,53],[38,40],[92,82],[20,53]],[80,53]],
 ['Fill the empty spots','Player 1 settles in the left corner. Player 5 holds the left wing, and Player 3 fills up from the left wing to the top. Players 2 and 4 stay on the right wing and right corner. We are back in five-out spacing, ready for the next pass and cut.','“1 fills the corner. 5 fills the wing. 3 fills the top. Keep five wide spots.”','Are all five spots occupied in order? Is the paint clear and the team ready to play again?',[[8,82],[80,53],[50,40],[92,82],[20,53]],[80,53]]]},
 giveGo:{title:'Give and Go',subtitle:'Two-player action · pass then cut',age:'U12–U14: focus on timing, a sharp change of speed and passing to a moving target.',steps:[
 ['Create a passing angle','Player 1 has the ball at the top. Player 2 presents on the wing. The other three players stay spaced.','“Show a target and give your teammate room.”','Is the passing lane clear? Is the receiver ready?',[[50,40],[20,53],[80,53],[8,82],[92,82]],[50,40]],
@@ -2136,7 +2138,11 @@ function renderOffensivePlay(){
        const from=previous[4][i];if(!from||Math.hypot(pos[0]-from[0],pos[1]-from[1])<3)return;
        const path=document.createElementNS(ns,'path');
        path.setAttribute('d',`M ${from[0]} ${from[1]} Q ${(from[0]+pos[0])/2} ${(from[1]+pos[1])/2-3} ${pos[0]} ${pos[1]}`);
-       path.setAttribute('class','offence-move-arrow');path.setAttribute('marker-end','url(#offenceArrowHead)');arrows.appendChild(path);
+       const isFiveOut=state.offensivePlay==='fiveOut';
+       const isCut=isFiveOut&&i===0&&(state.offensiveStep===1||state.offensiveStep===2);
+       const isFill=isFiveOut&&i>0&&state.offensiveStep>=2;
+       path.setAttribute('class',isCut?'offence-cut-arrow':(isFill?'offence-fill-arrow':'offence-move-arrow'));
+       path.setAttribute('marker-end','url(#offenceArrowHead)');arrows.appendChild(path);
      });
      const ballFrom=previous[5],ballTo=step[5];
      if(Math.hypot(ballTo[0]-ballFrom[0],ballTo[1]-ballFrom[1])>3){
