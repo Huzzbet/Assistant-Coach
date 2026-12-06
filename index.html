@@ -1216,7 +1216,7 @@
 .offence-court-label{position:absolute;top:1%;left:0;width:100%;text-align:center;font-size:8px;letter-spacing:.18em;color:#d1fae5}
 .offence-player{position:absolute;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fb923c,#c2410c);border:2px solid #ffedd5;color:#fff;font-weight:800;font-size:13px;box-shadow:0 5px 12px #0008;transform:translate(-50%,-50%);transition:left .55s ease,top .55s ease;z-index:3}
 .offence-player small{position:absolute;top:35px;white-space:nowrap;font-size:8px;color:white;background:#020617cc;padding:2px 4px;border-radius:4px}
-.offence-ball{position:absolute;width:17px;height:17px;border-radius:50%;background:#facc15;border:2px solid #fff7ae;color:#713f12;font-size:9px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);z-index:5;transition:left .55s ease,top .55s ease}
+.offence-ball{position:absolute;width:17px;height:17px;border-radius:50%;background:#facc15;border:2px solid #fff7ae;color:#713f12;font-size:9px;display:flex;align-items:center;justify-content:center;transform:translate(3px,-13px);z-index:5;transition:left .55s ease,top .55s ease}
 .offence-defender{position:absolute;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f87171,#991b1b);border:2px solid #fee2e2;color:#fff;font-size:10px;font-weight:800;box-shadow:0 4px 11px #0009;transform:translate(-50%,-50%);transition:left .55s ease,top .55s ease;z-index:2;pointer-events:none}.offence-defender small{position:absolute;top:29px;white-space:nowrap;font-size:8px;color:#fecaca;background:#450a0acc;padding:1px 3px;border-radius:3px}.offence-half-court.defence-hidden .offence-defender{opacity:0;visibility:hidden}.offence-defender{opacity:1;visibility:visible}
 .offence-legend{margin:9px;text-align:center;color:#9ca3af;font-size:10px}.offence-step-controls{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
 .offence-step-kicker{font-size:10px;letter-spacing:.16em;color:#60a5fa;font-weight:700}.offence-instructions{min-height:280px}.offence-instructions h3{font-size:19px;margin:10px 0 8px}.offence-instructions>p,.offence-coach-cue p,.offence-read p{font-size:12px;line-height:1.65;color:#cbd5e1;margin:5px 0 0}
@@ -2174,11 +2174,14 @@ function renderOffensivePlay(){
    step[4].forEach((pos,i)=>{
      let d=defenders[i];
      if(!d){d=document.createElement('div');d.className='offence-defender';d.innerHTML='D'+(i+1)+'<small>DEFENCE</small>';defenderHolder.appendChild(d);}
-     const dx=ballPos[0]-pos[0],dy=ballPos[1]-pos[1];
+     // Keep defenders visibly separate from their match-ups and goal-side
+     // (the attacking basket is at the top of this half-court diagram).
+     const basketX=50,basketY=0;
+     const dx=basketX-pos[0],dy=basketY-pos[1];
      const length=Math.max(1,Math.hypot(dx,dy));
-     const shade= i===step[4].findIndex(p=>Math.hypot(p[0]-ballPos[0],p[1]-ballPos[1])<2) ? 0.10 : 0.055;
-     const x=Math.max(5,Math.min(95,pos[0]+(dx/length)*length*shade));
-     const y=Math.max(8,Math.min(94,pos[1]+(dy/length)*length*shade-2));
+     const gap=8;
+     const x=Math.max(5,Math.min(95,pos[0]+(dx/length)*gap));
+     const y=Math.max(7,Math.min(94,pos[1]+(dy/length)*gap));
      d.style.left=x+'%';d.style.top=y+'%';
    });
  }
