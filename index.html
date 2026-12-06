@@ -2131,18 +2131,31 @@ function renderOffensivePlay(){
    if(previous){
      const ns='http://www.w3.org/2000/svg';
      const defs=document.createElementNS(ns,'defs');
-     const marker=document.createElementNS(ns,'marker');
-     marker.setAttribute('id','offenceArrowHead');marker.setAttribute('markerWidth','5');marker.setAttribute('markerHeight','5');marker.setAttribute('refX','4');marker.setAttribute('refY','2.5');marker.setAttribute('orient','auto');
-     const head=document.createElementNS(ns,'path');head.setAttribute('d','M0,0 L5,2.5 L0,5 Z');head.setAttribute('fill','#86efac');marker.appendChild(head);defs.appendChild(marker);arrows.appendChild(defs);
+     const addArrowMarker=(id,colour)=>{
+       const marker=document.createElementNS(ns,'marker');
+       marker.setAttribute('id',id);marker.setAttribute('markerWidth','5');marker.setAttribute('markerHeight','5');marker.setAttribute('refX','4');marker.setAttribute('refY','2.5');marker.setAttribute('orient','auto');
+       const head=document.createElementNS(ns,'path');head.setAttribute('d','M0,0 L5,2.5 L0,5 Z');head.setAttribute('fill',colour);marker.appendChild(head);defs.appendChild(marker);
+     };
+     addArrowMarker('offenceArrowHead','#86efac');
+     addArrowMarker('offenceCutHead','#34d399');
+     addArrowMarker('offenceFillHead','#60a5fa');
+     arrows.appendChild(defs);
      step[4].forEach((pos,i)=>{
        const from=previous[4][i];if(!from||Math.hypot(pos[0]-from[0],pos[1]-from[1])<3)return;
        const path=document.createElementNS(ns,'path');
-       path.setAttribute('d',`M ${from[0]} ${from[1]} Q ${(from[0]+pos[0])/2} ${(from[1]+pos[1])/2-3} ${pos[0]} ${pos[1]}`);
        const isFiveOut=state.offensivePlay==='fiveOut';
        const isCut=isFiveOut&&i===0&&(state.offensiveStep===1||state.offensiveStep===2);
-       const isFill=isFiveOut&&i>0&&state.offensiveStep>=2;
+       const isFill=isFiveOut&&((state.offensiveStep===2&&(i===2||i===4))||(state.offensiveStep===3&&i===2));
+       let control=[(from[0]+pos[0])/2,(from[1]+pos[1])/2-3];
+       // Shape the five-out routes to follow realistic court lanes, not straight-line shortcuts.
+       if(isFiveOut&&state.offensiveStep===1&&i===0) control=[44,28]; // hard basket cut
+       if(isFiveOut&&state.offensiveStep===2&&i===0) control=[38,48]; // clear through the lane to opposite corner
+       if(isFiveOut&&state.offensiveStep===2&&i===2) control=[27,39]; // weak-side wing begins filling up
+       if(isFiveOut&&state.offensiveStep===2&&i===4) control=[5,67]; // corner lifts to wing
+       if(isFiveOut&&state.offensiveStep===3&&i===2) control=[45,32]; // wing fills the vacant top spot
+       path.setAttribute('d',`M ${from[0]} ${from[1]} Q ${control[0]} ${control[1]} ${pos[0]} ${pos[1]}`);
        path.setAttribute('class',isCut?'offence-cut-arrow':(isFill?'offence-fill-arrow':'offence-move-arrow'));
-       path.setAttribute('marker-end','url(#offenceArrowHead)');arrows.appendChild(path);
+       path.setAttribute('marker-end',isCut?'url(#offenceCutHead)':(isFill?'url(#offenceFillHead)':'url(#offenceArrowHead)'));arrows.appendChild(path);
      });
      const ballFrom=previous[5],ballTo=step[5];
      if(Math.hypot(ballTo[0]-ballFrom[0],ballTo[1]-ballFrom[1])>3){
