@@ -1616,6 +1616,9 @@ const TEAM_CONFIGS = {
     };
 
     // ---------- HELPERS ----------
+    // Keep the tactical board mounted while a player is being dragged.
+    let fullCourtPlayerDragging = false;
+
     function saveState() {
   try {
     localStorage.setItem('rotationTrackerState', JSON.stringify(state));
@@ -2635,7 +2638,7 @@ function renderOffensivePlay(){
       renderMinutes();
       renderAlerts();
 
-      if (state.currentPage === 'court') {
+      if (state.currentPage === 'court' && !fullCourtPlayerDragging) {
         renderFullCourt();
       }
 
@@ -3004,6 +3007,7 @@ function renderOffensivePlay(){
           e.preventDefault();
 
           const id = Number(player.dataset.id);
+          fullCourtPlayerDragging = true;
           player.setPointerCapture(e.pointerId);
           player.style.cursor = 'grabbing';
           player.style.zIndex = '20';
@@ -3030,6 +3034,8 @@ function renderOffensivePlay(){
 
             player.style.cursor = 'grab';
             player.style.zIndex = '5';
+            fullCourtPlayerDragging = false;
+            saveState();
 
             player.removeEventListener('pointermove', movePlayer);
             player.removeEventListener('pointerup', stopDrag);
