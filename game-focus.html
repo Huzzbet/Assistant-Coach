@@ -53,10 +53,12 @@ body{padding:16px;background:radial-gradient(circle at top,#1d2a3f 0,#020617 60%
 .court-control-heading{text-align:center;font-size:11px;letter-spacing:.18em;font-weight:800;color:#dbeafe;text-shadow:0 2px 8px #020617}
 .court-control-heading span{display:block;font-size:8px;letter-spacing:.12em;color:#9aabc2;margin-top:4px}
 .court-control-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.court-control{min-width:0;min-height:64px;border-radius:18px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(circle at 30% 20%,#60a5fa,#1d4ed8 65%,#172554);border:2px solid #bfdbfe;color:#fff;box-shadow:0 5px 16px #2563eb66;font-size:12px;font-weight:800;line-height:1.12;text-align:center;white-space:normal}
-.court-control small{font-size:9px;color:#dbeafe;font-weight:500}
-.court-control.def{background:radial-gradient(circle at 30% 20%,#60a5fa,#1d4ed8 65%,#172554)}
+.court-control{min-width:0;min-height:64px;border-radius:18px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(145deg,rgba(37,57,83,.94),rgba(13,27,48,.97));border:1.5px solid #64748b;color:#e2e8f0;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 12px rgba(0,0,0,.28);font-size:12px;font-weight:800;line-height:1.12;text-align:center;white-space:normal}
+.court-control small{font-size:9px;color:#aebdd1;font-weight:500}
+.court-control.def{background:linear-gradient(145deg,rgba(37,57,83,.94),rgba(13,27,48,.97))}
 .court-control.active{background:radial-gradient(circle at 30% 20%,#fb923c,#ea580c 60%,#9a3412);border-color:#fed7aa;box-shadow:0 0 0 3px #f9731644,0 6px 20px #f9731666;color:#fff}
+.court-control.active small{color:#ffedd5}
+.court-control:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
 .court-control:active{transform:scale(.97)}
 .court-location{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:#91a0b8;margin:9px 2px}
 .court-location select{min-height:36px;padding:6px 12px;font-size:11px}
