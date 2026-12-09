@@ -26,6 +26,13 @@ textarea{width:100%;min-height:64px;background:#071225;color:#fff;border:1px sol
 .footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}.count{font-size:11px;color:#91a0b8}.empty{color:#718096;font-size:12px;padding:15px;text-align:center}
 @media(max-width:850px){body{padding:12px}.grid{grid-template-columns:1fr}.court{max-height:none;aspect-ratio:.82}.buttons{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:390px){.buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.focus{min-height:48px}}
+
+/* iPad-first layout and generous touch targets */
+button{min-height:42px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (min-width:768px){body{padding:clamp(14px,2vw,26px)}.app{max-width:1440px}.top{margin-bottom:14px}.top h1{font-size:25px}.grid{grid-template-columns:minmax(380px,1.02fr) minmax(430px,.98fr);gap:16px}.panel{padding:18px}.court{aspect-ratio:.78;max-height:calc(100dvh - 190px);min-height:500px}.buttons{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.focus{min-height:68px;font-size:14px;padding:10px}.focus small{font-size:10px}.player-list{flex-wrap:wrap;overflow:visible}.player,.tag{font-size:13px;padding:10px 14px}.log{max-height:210px}}
+@media (min-width:768px) and (max-width:1100px){.grid{grid-template-columns:minmax(330px,.9fr) minmax(390px,1.1fr)}.court{min-height:460px;max-height:calc(100dvh - 190px)}.buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (orientation:portrait) and (min-width:768px){.grid{grid-template-columns:1fr 1fr}.court{min-height:600px;max-height:calc(100dvh - 220px)}}
+@media (max-width:767px){.court{min-height:560px}.buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.player-list{flex-wrap:nowrap}}
 </style></head>
 <body><main class="app">
 <header class="top"><div><div class="eyebrow">Assistant Coach · Game day tools</div><h1>GAME FOCUS</h1><div class="sub">Tap what you see. Tag the player. Review the coaching priorities after the game.</div></div><div class="actions"><button id="export">Export notes</button><button id="clear">New session</button><a href="index.html" style="color:#cbd5e1;text-decoration:none;border:1px solid #40516b;border-radius:999px;padding:9px 13px;font-size:13px">← Assistant Coach</a></div></header>
@@ -43,15 +50,15 @@ const roster=[["10","Asa Jordan"],["20","Elliott Chen"],["4","Charlie Jarrad"],[
 const def=[["Full-court press","Press"],["Half-court trap","Trap"],["Help & gap","Help"],["Pick & roll","P&R"],["Box out","Rebound"],["Transition D","Transition"]];
 const off=[["Shooting","Shot selection"],["Passing","Ball movement"],["Rebounding","Offensive boards"],["Spacing","Five-out spacing"],["Cutting","Pass & cut"],["Pick & roll","Screen action"]];
 const skills=["Shooting","Passing","Rebounding","Spacing","Cutting","Defence","Decision-making","Communication","Effort"];
-let state={events:[],selectedPlayer:null,selectedFocus:null};
+let state={events:[],selectedPlayer:null,selectedFocus:null,activeButtons:{}};
 try{state={...state,...JSON.parse(localStorage.getItem("assistantCoachGameFocus")||"{}")}}catch(e){}
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem("assistantCoachGameFocus",JSON.stringify(state));render()}
 function addEvent(type,label,player=null){state.events.unshift({id:Date.now()+Math.random(),type,label,player,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});save()}
 function render(){
-$("defence").innerHTML=def.map(([name,sub])=>'<button class="focus def" data-type="Defence" data-label="'+name+'">'+name+'<small>'+sub+'</small></button>').join("");
-$("offence").innerHTML=off.map(([name,sub])=>'<button class="focus" data-type="Offence" data-label="'+name+'">'+name+'<small>'+sub+'</small></button>').join("");
-document.querySelectorAll(".focus").forEach(b=>{b.onclick=()=>addEvent(b.dataset.type,b.dataset.label,state.selectedPlayer?roster.find(p=>p[0]===state.selectedPlayer)?.[1]:null)});
+$("defence").innerHTML=def.map(([name,sub])=>'<button class="focus def '+(state.activeButtons["Defence:"+name]?"active":"")+'" data-type="Defence" data-label="'+name+'">'+name+'<small>'+sub+'</small></button>').join("");
+$("offence").innerHTML=off.map(([name,sub])=>'<button class="focus '+(state.activeButtons["Offence:"+name]?"active":"")+'" data-type="Offence" data-label="'+name+'">'+name+'<small>'+sub+'</small></button>').join("");
+document.querySelectorAll(".focus").forEach(b=>{b.onclick=()=>{const key=b.dataset.type+":"+b.dataset.label;state.activeButtons[key]=!state.activeButtons[key];if(state.activeButtons[key])addEvent(b.dataset.type,b.dataset.label,state.selectedPlayer?roster.find(p=>p[0]===state.selectedPlayer)?.[1]:null);else save()}});
 $("players").innerHTML=roster.map(p=>'<button class="player '+(state.selectedPlayer===p[0]?'active':'')+'" data-id="'+p[0]+'">#'+p[0]+' '+p[1]+'</button>').join("");
 document.querySelectorAll(".player").forEach(b=>b.onclick=()=>{state.selectedPlayer=state.selectedPlayer===b.dataset.id?null:b.dataset.id;save()});
 $("tags").innerHTML=skills.map(s=>'<button class="tag" data-skill="'+s+'">'+s+'</button>').join("");
@@ -62,7 +69,7 @@ document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{state.event
 $("total").textContent=state.events.length+" observations";$("selectedLabel").textContent=state.selectedPlayer?roster.find(p=>p[0]===state.selectedPlayer)?.[1]:"No player selected";
 }
 $("addNote").onclick=()=>{const v=$("note").value.trim();if(v){addEvent("Coach note",v,state.selectedPlayer?roster.find(p=>p[0]===state.selectedPlayer)?.[1]:null);$("note").value=""}};
-$("clear").onclick=()=>{if(confirm("Start a new game session? This clears the current observation log.")){state.events=[];state.selectedPlayer=null;save()}};
+$("clear").onclick=()=>{if(confirm("Start a new game session? This clears the current observation log.")){state.events=[];state.selectedPlayer=null;state.activeButtons={};save()}};
 $("export").onclick=()=>{const lines=["ASSISTANT COACH · GAME FOCUS",new Date().toLocaleString(),"",...state.events.slice().reverse().map(e=>e.time+" | "+e.type+" | "+e.label+(e.player?" | "+e.player:""))];const blob=new Blob([lines.join("\n")],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="game-focus-notes.txt";a.click();URL.revokeObjectURL(a.href)};
 render();
 </script></body></html>
